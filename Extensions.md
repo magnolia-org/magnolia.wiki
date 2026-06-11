@@ -111,7 +111,7 @@ Subtitle download URLs may point at a raw `.srt`/`.ass`/`.vtt`/`.sub` file or a 
 
 Tips:
 
-- Use backtick strings for regex patterns — no escaping needed: `` regex_group(`<size>(\d+)</size>`, xml) ``.
+- When using backtick strings for regex patterns, no escaping is needed: `` regex_group(`<size>(\d+)</size>`, xml) ``.
 - Rhai string methods like `replace` and `trim` mutate in place; copy first (`let x = s; x.replace(...)`).
 - Throwing errors (or failed `http_get`) aborts the extension for that search; wrap optional
   requests in `try { } catch { }`.
