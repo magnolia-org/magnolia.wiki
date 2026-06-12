@@ -92,7 +92,18 @@ fn fetch_subtitles(ctx) {
 
 Subtitle download URLs may point at a raw `.srt`/`.ass`/`.vtt`/`.sub` file or a ZIP containing one.
 
-### Debrids: `resolve(ctx)`
+### Debrids: `list_files(ctx)`, `resolve(ctx)`
+
+```rhai
+fn list_files(ctx) {
+    // ctx.magnet, ctx.fields
+
+    [
+        #{ id: 0, name: "Show.S01E01.mkv", size: 1502345678 },
+        #{ id: 1, name: "Show.S01E02.mkv", size: 1499123456 },
+    ]
+}
+```
 
 ```rhai
 fn resolve(ctx) {
