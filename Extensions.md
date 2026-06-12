@@ -14,16 +14,19 @@ fn manifest() {
         version: "1.0.0",
         author: "you",
         icon: "iVBORw0KGgo...",         // optional 64x64 base64 encoded PNG
-        type: "tracker",                // required: "tracker" | "subtitles"
+        type: "tracker",                // required: "tracker" | "subtitles" | "debrid"
 
         // for tracker extensions:
-        tracker_name: "mycooltracker",      // required - shown on tracker buttons & results
+        tracker_name: "My Cool Tracker",      // required - shown on tracker buttons & results
         is_anime: false,                // required - auto mode uses anime trackers for anime
 
         // for subtitle extensions:
-        subtitle_source_name: "MySubs", // required - shown as the badge in the subtitle menu
-        can_auto_fetch: true,           // required - fetch automatically on playback, or only
-                                        // via the "Fetch subtitles" button in the player
+        subtitle_source_name: "My Subs", // required - shown as the badge in the subtitle menu
+        can_auto_fetch: true,            // required - fetch automatically on playback, or only
+                                         // via the "Fetch subtitles" button in the player
+
+        // for debrid extensions:
+        debrid_name: "My Debrid"         // required - shown in the streaming client setting
 
         // optional configurable fields, editable in the extension manager:
         fields: [
@@ -89,6 +92,16 @@ fn fetch_subtitles(ctx) {
 
 Subtitle download URLs may point at a raw `.srt`/`.ass`/`.vtt`/`.sub` file or a ZIP containing one.
 
+### Debrids: `resolve(ctx)`
+
+```rhai
+fn resolve(ctx) {
+     // ctx.magnet, ctx.file_name, ctx.file_index, ctx.season, ctx.episode, ctx.media_type, ctx.fields
+
+     #{ url: "https://cdn.example.com/stream/abc.mkv" }
+}
+```
+
 ## Magnolia API
 
 | Function | Description |
@@ -108,6 +121,7 @@ Subtitle download URLs may point at a raw `.srt`/`.ass`/`.vtt`/`.sub` file or a 
 | `parse_int_or(value, default)` | lenient int parsing (accepts strings/ints/unit) |
 | `parse_title_meta(title)` | map with `season`, `episode`, `quality`, `encode`, `is_batch`, `audio_codec` |
 | `log(s)` / `print(s)` | write to the app log |
+| `sleep_ms(ms)` | block script for set amount of ms (capped at 15000) |
 
 Tips:
 
