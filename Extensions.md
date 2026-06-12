@@ -1,4 +1,4 @@
-Magnolia supports extensions written in [Rhai](https://rhai.rs). An extension is a single `.rhai` script that adds either a **torrent tracker** or a **subtitle source**. Extensions are installed from a local file or a URL via **Settings -> Extensions -> Manage**, and are stored in `<app data dir>/extensions/`.
+Magnolia supports extensions written in [Rhai](https://rhai.rs). An extension is a single `.rhai` script that adds either a **torrent tracker**, **subtitle source** or **debrid service**. Extensions are installed from a local file or a URL via **Settings -> Extensions -> Manage**, and are stored in `<app data dir>/extensions/`.
 
 The trackers included with Magnolia are themselves preinstalled
 extensions, see [`src-tauri/extensions/`](https://github.com/chwair/magnolia/tree/master/src-tauri/extensions) as example implementations.
