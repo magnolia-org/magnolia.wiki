@@ -76,7 +76,7 @@ fn search(ctx) {
 
 ```rhai
 fn fetch_subtitles(ctx) {
-    // ctx.tmdb_id, ctx.media_type ("tv" | "movie"), ctx.season, ctx.episode, ctx.fields
+    // ctx.tmdb_id, ctx.imdb_id, ctx.media_type ("tv" | "movie"), ctx.season, ctx.episode, ctx.fields
 
     [
         #{
